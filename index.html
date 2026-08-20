@@ -7,9 +7,9 @@
 <meta name="description" content="Psychotherapy for anxiety, depression, and life transitions. Melissa Watson-Clark, LCSW-C offers virtual therapy for Maryland residents from Columbia, MD.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy&family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=7">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -33,6 +33,7 @@
   "openingHours": ["Tu-Th 10:00-19:00", "Sa 10:00-13:00"]
 }
 </script>
+  <!-- Pulse analytics (PHI-firewalled) --><script defer src="https://collector-eta-hazel.vercel.app/analytics.js" data-site="ff9d2372c90b908540" data-endpoint="https://collector-eta-hazel.vercel.app/api/collect" data-consent="implicit"></script>
 </head>
 <body>
 
@@ -63,55 +64,108 @@
 
 <main>
 
-  <section class="hero" style="background-image:url('assets/hero-garden.jpg')">
+  <section class="hero hero--home" style="background-image:url('assets/hero-garden.jpg')">
+    <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/hero-garden.jpg" aria-hidden="true">
+      <source src="assets/hero-meadow.mp4" type="video/mp4">
+    </video>
     <div class="container">
-      <h1>Welcome to Gardenwood<br>Counseling Center</h1>
-      <p>Psychotherapy for anxiety, depression &amp; life transitions</p>
-      <a class="btn" href="contact.html">Schedule a Free Consultation</a>
+      <p class="hero-eyebrow reveal">Gardenwood Counseling Center</p>
+      <h1 class="reveal">Lasting change starts<br>beneath the surface</h1>
+      <p class="hero-sub reveal">Psychotherapy for anxiety, depression &amp; life transitions</p>
+      <a class="btn btn--lg reveal" href="contact.html">Schedule a Free Consultation</a>
+      <ul class="hero-trust reveal">
+        <li>20+ years in practice</li>
+        <li>Licensed LCSW-C, Maryland</li>
+        <li>Virtual &amp; private, statewide</li>
+        <li>Most major insurance accepted</li>
+      </ul>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container narrow reveal" style="text-align:center">
+  <section class="section note-section">
+    <div class="container narrow note-inner reveal">
       <p class="kicker">A note from Melissa</p>
-      <h2>Coping strategies help you manage the moment.<br>Lasting change requires something deeper.</h2>
-      <p>I'm Melissa Watson-Clark, a Licensed Certified Social Worker-Clinical with more than
+      <h2 class="note-headline">
+        <span class="nline nline-1">Coping strategies help you manage the moment.</span>
+        <span class="nline nline-2">Lasting change requires <span class="stress">something deeper<svg class="uline" viewBox="0 0 320 18" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 11 C 46 5, 96 14, 150 9 C 206 4, 258 15, 316 8" /></svg></span>.</span>
+      </h2>
+      <p class="note-body">I'm Melissa Watson-Clark, a Licensed Certified Social Worker-Clinical with more than
       20 years in practice. At Gardenwood, therapy isn't about managing symptoms and hoping
       for the best. Whether you're carrying anxiety or depression, or you've simply outgrown
       a life that looks fine on paper, our work is about building a stronger internal
-      foundation &mdash; so change actually lasts.</p>
-      <p>Sessions are private, virtual, and available to adults across Maryland.</p>
+      foundation, so change actually lasts.</p>
+      <p class="note-body">Sessions are private, virtual, and available to adults across Maryland.</p>
+      <p class="note-sign">Melissa Watson-Clark, LCSW-C</p>
     </div>
   </section>
 
-  <section class="section section--alt section--line">
+  <section class="section section--oat">
     <div class="container">
       <div class="section-head reveal">
         <p class="kicker">How I can help</p>
         <h2>Two Ways to Work Together</h2>
       </div>
-      <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));max-width:900px;margin:0 auto">
-        <article class="card reveal">
-          <img src="assets/leaves.jpg" alt="Sunlight through green leaves">
-          <div class="card-body">
+      <div class="feature-cards">
+        <article class="fcard reveal">
+          <div class="fcard-media"><img src="assets/leaves.jpg" alt="Sunlight through green leaves"></div>
+          <div class="fcard-body">
+            <span class="fcard-tag">Anxiety &amp; Depression</span>
             <h3>Therapy for Anxiety &amp; Depression</h3>
             <p>Evidence-based psychotherapy for adults whose worry, low mood, or exhaustion
-            has started interfering with daily life. Practical, warm, and grounded &mdash;
-            most insurance plans accepted.</p>
+            has started interfering with daily life. Practical, warm, and grounded, most insurance plans accepted.</p>
             <a class="card-link" href="anxiety-depression.html">About this work</a>
           </div>
         </article>
-        <article class="card reveal">
-          <img src="assets/seedlings.jpg" alt="Young seedlings growing in soil">
-          <div class="card-body">
+        <article class="fcard reveal">
+          <div class="fcard-media"><img src="assets/seedlings.jpg" alt="Young seedlings growing in soil"></div>
+          <div class="fcard-body">
+            <span class="fcard-tag">Signature Program</span>
             <h3>The Belief Reconstruction Program</h3>
             <p>My signature program for high-functioning women who have insight but keep
             repeating the same patterns. We reconstruct the internal beliefs that quietly
-            shape your life &mdash; so behavior finally stabilizes.</p>
+            shape your life, so behavior finally stabilizes.</p>
             <a class="card-link" href="belief-reconstruction.html">About the program</a>
           </div>
         </article>
       </div>
+    </div>
+  </section>
+
+  <!-- Patient-focused benefits -->
+  <section class="section benefits-section">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">Why it works</p>
+        <h2>Care shaped around <em>you</em>,<br>not the system</h2>
+        <p class="section-sub">However we work together, the focus stays the same: understanding what's really going on for you, and building change that actually holds.</p>
+      </div>
+      <div class="benefits">
+        <div class="benefit reveal">
+          <div class="benefit-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5"/></svg></div>
+          <h3>One provider who truly knows you</h3>
+          <p>You work directly with me, session after session. No rotating faces, no starting over, care that's personal, consistent, and genuinely yours.</p>
+        </div>
+        <div class="benefit reveal">
+          <div class="benefit-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.4V12l3 1.9"/></svg></div>
+          <h3>Sessions that fit your real life</h3>
+          <p>Private virtual appointments anywhere in Maryland, with evening and weekend times, so getting support doesn't mean rearranging everything else.</p>
+        </div>
+        <div class="benefit reveal">
+          <div class="benefit-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14v-3"/><path d="M12 11c0-1.7 1.4-3 3.2-3-.1 1.9-1.5 3-3.2 3z"/><path d="M12 11C12 9.3 10.6 8 8.8 8 8.9 9.9 10.3 11 12 11z"/><path d="M4.5 14h15"/><path d="M9.5 14.4c0 2-1 3.5-2.4 4.3M14.5 14.4c0 2 1 3.5 2.4 4.3M12 14v4.8"/></svg></div>
+          <h3>Depth, not just coping tools</h3>
+          <p>We go beneath the symptoms to the beliefs quietly driving them, so you leave with lasting change instead of another temporary fix.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ambient video breather -->
+  <section class="breather">
+    <video class="breather-video" autoplay muted loop playsinline preload="none" poster="assets/leaves.jpg" aria-hidden="true">
+      <source src="assets/leaves-bokeh.mp4" type="video/mp4">
+    </video>
+    <div class="breather-inner reveal">
+      <p>You've managed long enough.<br>Let's change what's underneath.</p>
     </div>
   </section>
 
@@ -121,21 +175,21 @@
         <p class="kicker">Getting started</p>
         <h2>How It Works</h2>
       </div>
-      <div class="steps">
+      <div class="steps steps--line">
         <div class="step reveal">
-          <div class="step-num">1</div>
+          <div class="step-badge">1</div>
           <h3>Book a free consultation call</h3>
           <p>We'll talk for 15 minutes so I can hear what's going on and you can see if I'm
           the right fit. No pressure. No commitment.</p>
         </div>
         <div class="step reveal">
-          <div class="step-num">2</div>
+          <div class="step-badge">2</div>
           <h3>Schedule your session</h3>
-          <p>Sessions are virtual, private, and easy to schedule &mdash; 50 minutes, with
+          <p>Sessions are virtual, private, and easy to schedule, 50 minutes, with
           weekly appointments recommended to start.</p>
         </div>
         <div class="step reveal">
-          <div class="step-num">3</div>
+          <div class="step-badge">3</div>
           <h3>Leave feeling different</h3>
           <p>This isn't therapy where you talk for an hour and nothing changes. You'll walk
           away with clarity, relief, and a real sense of what to do next.</p>
@@ -144,7 +198,7 @@
     </div>
   </section>
 
-  <section class="section section--alt section--line">
+  <section class="section testimonial-dark">
     <div class="quote reveal">
       <blockquote>I have been seeing Melissa for the past two years, and the experience has
       been genuinely transformative. She challenged me to examine the deeper beliefs shaping
@@ -152,7 +206,14 @@
       respond to anxiety and external triggers. Instead of just managing symptoms, I've
       learned how to recognize and change the internal assumptions driving them. Today, I
       feel more confident, resilient, and grounded in my decisions.</blockquote>
-      <cite>&mdash; Charly C., client</cite>
+      <cite>Charly C., client</cite>
+    </div>
+    <div class="container">
+      <ul class="proof-row reveal">
+        <li><span class="proof-num">20+</span><span class="proof-label">Years in clinical practice</span></li>
+        <li><span class="proof-num">LCSW-C</span><span class="proof-label">Licensed in Maryland</span></li>
+        <li><span class="proof-num">100%</span><span class="proof-label">Virtual &amp; confidential</span></li>
+      </ul>
     </div>
   </section>
 
@@ -163,7 +224,7 @@
         <div>
           <p class="kicker">Who I work with</p>
           <h2>Thoughtful Adults, Ready for Real Change</h2>
-          <p>People come to Gardenwood carrying different things &mdash; anxiety that hums
+          <p>People come to Gardenwood carrying different things, anxiety that hums
           under every workday, a low mood that won't lift, a life transition that has
           shaken what used to feel certain, or patterns they understand completely but
           can't seem to shift.</p>
@@ -171,7 +232,7 @@
             <li>You appear fine on the outside but feel blocked or heavy inside</li>
             <li>You're tired of repeating the same relational or professional patterns</li>
             <li>You have insight, but insight alone hasn't created change</li>
-            <li>You want depth &mdash; not surface-level coping tools</li>
+            <li>You want depth, not surface-level coping tools</li>
           </ul>
           <p>If that sounds familiar, we may be a good fit.</p>
           <a class="btn" href="contact.html">Schedule a Free Consultation</a>
@@ -180,10 +241,15 @@
     </div>
   </section>
 
-  <section class="cta-band" style="background-image:url('assets/seedlings.jpg')">
-    <h2>When belief infrastructure changes,<br>behavior stabilizes.</h2>
-    <p>A free 15-minute call is the easiest way to find out whether this work is right for you.</p>
-    <a class="btn" href="contact.html">Schedule a Consult Today</a>
+  <section class="cta-band cta-video" style="background-image:url('assets/seedlings.jpg')">
+    <video class="cta-bg-video" autoplay muted loop playsinline preload="none" poster="assets/seedlings.jpg" aria-hidden="true">
+      <source src="assets/cta-goldenleaves.mp4" type="video/mp4">
+    </video>
+    <div class="cta-inner">
+      <h2>When belief infrastructure changes,<br>behavior stabilizes.</h2>
+      <p>A free 15-minute call is the easiest way to find out whether this work is right for you.</p>
+      <a class="btn btn--lg" href="contact.html">Schedule a Consult Today</a>
+    </div>
   </section>
 
 </main>
@@ -228,7 +294,7 @@
     </div>
     <div class="footer-legal">
       <span>&copy; Gardenwood Counseling Center, LLC 2026</span>
-      <span>Melissa Watson-Clark, LCSW-C &mdash; Licensed Certified Social Worker-Clinical, Maryland</span>
+      <span>Melissa Watson-Clark, LCSW-C, Licensed Certified Social Worker-Clinical, Maryland</span>
     </div>
   </div>
 </footer>

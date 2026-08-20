@@ -502,3 +502,617 @@ input:focus, textarea:focus { outline: none; border-color: var(--gold); }
   .footer-grid { grid-template-columns: 1fr; }
   .post-card { padding: 26px 22px; }
 }
+
+/* ============================================================
+   Level-up pass — organic warmth, meaningful motion, video hero
+   Layers over the extracted base system; gold stays the action
+   color, sage/moss add botanical warmth.
+   ============================================================ */
+:root {
+  --sage: #7c8a63;
+  --sage-deep: #55613f;
+  --cream: #f6f2e9;
+  --warm: #faf7f0;
+  --sand: #ece5d7;
+}
+
+/* Warmer alternating sections + soft botanical texture */
+.section--alt { background: var(--cream); }
+body {
+  background:
+    radial-gradient(1100px 620px at 82% -8%, rgba(124, 138, 99, 0.06), transparent 60%),
+    #fff;
+}
+
+/* A small sage stem under centered kickers */
+.section-head .kicker { position: relative; display: inline-block; }
+.section-head .kicker::after {
+  content: "";
+  display: block;
+  width: 34px;
+  height: 2px;
+  margin: 13px auto 0;
+  background: var(--sage);
+  border-radius: 2px;
+}
+
+/* ---- Video hero ---- */
+.hero--home { min-height: 640px; overflow: hidden; }
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  transform: scale(1.06);
+  /* warm the overcast footage toward golden hour */
+  filter: sepia(0.24) saturate(1.28) contrast(1.02) brightness(0.9);
+}
+.hero--home::before {
+  z-index: 1;
+  background:
+    /* focus glow behind the text for legibility */
+    radial-gradient(130% 95% at 50% 44%, rgba(46, 28, 8, 0.52) 0%, rgba(46, 28, 8, 0) 60%),
+    /* warm vertical scrim, top + bottom anchored */
+    linear-gradient(180deg, rgba(58, 36, 12, 0.46) 0%, rgba(74, 50, 18, 0.20) 42%, rgba(40, 24, 6, 0.60) 100%),
+    /* overall amber wash for warmth */
+    linear-gradient(0deg, rgba(158, 100, 30, 0.16), rgba(158, 100, 30, 0.16));
+}
+.hero--home > .container { position: relative; z-index: 2; }
+
+/* Stronger, warmer text shadows for legibility over the meadow */
+.hero--home h1 { text-shadow: 0 2px 26px rgba(26, 14, 2, 0.62), 0 1px 4px rgba(26, 14, 2, 0.5); }
+.hero--home .hero-eyebrow,
+.hero--home .hero-sub { text-shadow: 0 1px 14px rgba(26, 14, 2, 0.7); }
+.hero--home .hero-trust li { color: #fff; text-shadow: 0 1px 12px rgba(26, 14, 2, 0.75); }
+
+/* ============================================================
+   Construction v2 — richer warmth, film grain, video bands,
+   the "note from Melissa" moment, editorial cards, dark quote
+   ============================================================ */
+:root {
+  --oat: #f2ebdd;
+  --oat-deep: #e9dfcb;
+  --sand-2: #e2d6c0;
+  --terracotta: #c06a44;
+  --espresso: #2b2117;
+}
+
+/* Fine film grain for warmth + depth (sits above everything, inert) */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---- The note from Melissa: a moment ---- */
+.note-section { background: var(--oat); }
+.note-inner { text-align: center; }
+.note-headline {
+  font-size: clamp(29px, 4.3vw, 50px);
+  line-height: 1.22;
+  letter-spacing: 0.5px;
+  margin: 6px 0 30px;
+}
+.note-headline .nline { display: block; }
+.nline-1 { font-size: 0.82em; color: var(--muted); margin-bottom: 8px; }
+.nline-2 { color: var(--ink); }
+.stress { position: relative; white-space: nowrap; }
+.uline {
+  position: absolute;
+  left: -1.5%;
+  right: -1.5%;
+  width: 103%;
+  bottom: -0.2em;
+  height: 0.44em;
+  overflow: visible;
+  pointer-events: none;
+}
+.uline path {
+  fill: none;
+  stroke: #c07d33;
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.note-body { font-size: 1.03rem; color: var(--text); }
+.note-sign {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.4rem;
+  letter-spacing: 0.5px;
+  color: var(--sage-deep);
+  margin: 22px 0 0;
+}
+
+/* ---- Section tone ---- */
+.section--oat { background: var(--oat); }
+
+/* ---- Editorial, image-forward service cards ---- */
+.feature-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+.fcard {
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(58, 44, 20, 0.09);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.fcard:hover { transform: translateY(-6px); box-shadow: 0 24px 50px rgba(58, 44, 20, 0.17); }
+.fcard-media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
+.fcard-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s ease; }
+.fcard:hover .fcard-media img { transform: scale(1.06); }
+.fcard-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(46, 36, 25, 0) 52%, rgba(46, 36, 25, 0.26));
+}
+.fcard-body { padding: 26px 30px 32px; display: flex; flex-direction: column; flex: 1; }
+.fcard-tag {
+  align-self: flex-start;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--sage-deep);
+  background: rgba(124, 138, 99, 0.13);
+  padding: 5px 13px;
+  border-radius: 999px;
+  margin-bottom: 15px;
+}
+.fcard h3 { font-size: 24px; margin-bottom: 10px; }
+.fcard p { flex: 1; color: var(--text); }
+.fcard .card-link { align-self: flex-start; margin-top: 12px; }
+
+/* ---- Patient-focused benefits row ---- */
+.benefits-section .section-head { max-width: 720px; margin-bottom: 46px; }
+.section-head h2 em { font-style: italic; color: var(--sage-deep); }
+.section-sub {
+  max-width: 620px;
+  margin: 16px auto 0;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--text);
+}
+.benefits {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 44px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.benefit { text-align: center; padding: 0 6px; }
+.benefit-ico {
+  width: 66px;
+  height: 66px;
+  margin: 0 auto 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--sage-deep);
+  background: var(--oat);
+  box-shadow: inset 0 0 0 1px var(--sand-2);
+  transition: background-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+}
+.benefit-ico svg { width: 31px; height: 31px; }
+.benefit:hover .benefit-ico {
+  background: var(--sage);
+  color: #fff;
+  box-shadow: none;
+  transform: translateY(-3px);
+}
+.benefit h3 { font-size: 21px; margin-bottom: 10px; }
+.benefit p { color: var(--text); }
+
+/* ---- Ambient video breather band ---- */
+.breather {
+  position: relative;
+  min-height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  color: #fff;
+}
+.breather-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  filter: saturate(1.18) brightness(0.82) sepia(0.12);
+}
+.breather::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(120% 100% at 50% 50%, rgba(38, 24, 8, 0.35) 0%, rgba(38, 24, 8, 0.05) 55%),
+    linear-gradient(180deg, rgba(38, 24, 8, 0.5), rgba(38, 24, 8, 0.42));
+}
+.breather-inner { position: relative; z-index: 2; padding: 64px 24px; max-width: 840px; }
+.breather-inner p {
+  font-family: var(--serif);
+  font-size: clamp(26px, 3.4vw, 40px);
+  line-height: 1.3;
+  letter-spacing: 0.5px;
+  margin: 0;
+  text-shadow: 0 2px 22px rgba(18, 10, 2, 0.55);
+}
+
+/* ---- Steps as a connected timeline ---- */
+.step-badge {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--serif);
+  font-size: 26px;
+  color: var(--sage-deep);
+  background: var(--oat);
+  box-shadow: inset 0 0 0 1px var(--sand-2);
+}
+@media (min-width: 901px) {
+  .steps--line { position: relative; }
+  .steps--line::before {
+    content: "";
+    position: absolute;
+    top: 29px;
+    left: 17%;
+    right: 17%;
+    height: 1px;
+    background: var(--line-2);
+    z-index: 0;
+  }
+  .steps--line .step { position: relative; z-index: 1; }
+}
+
+/* ---- Warm-dark testimonial ---- */
+.testimonial-dark { background: var(--espresso); }
+.testimonial-dark .quote::before { color: rgba(245, 166, 35, 0.55); }
+.testimonial-dark .quote blockquote {
+  color: #f6f1e6;
+  font-size: 21px;
+  line-height: 1.95;
+}
+.testimonial-dark .quote cite { color: #d9c8a4; }
+.testimonial-dark .proof-num { color: #e9c37a; }
+.testimonial-dark .proof-label { color: #b8ab92; }
+.testimonial-dark .proof-row li + li::before { background: rgba(255, 255, 255, 0.16); }
+
+/* ---- Video-backed closing CTA ---- */
+.cta-video { overflow: hidden; }
+.cta-bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  filter: saturate(1.15) brightness(0.72) sepia(0.14);
+}
+.cta-band.cta-video::before {
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(30, 20, 6, 0.55), rgba(30, 20, 6, 0.6));
+}
+.cta-video .cta-inner { position: relative; z-index: 2; }
+
+/* ---- Motion for the new pieces ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .breather-video { animation: heroDrift 34s ease-in-out infinite alternate; }
+  .cta-bg-video { animation: heroDrift 40s ease-in-out infinite alternate; }
+  .benefits .benefit.reveal:nth-child(2) { transition-delay: 0.12s; }
+  .benefits .benefit.reveal:nth-child(3) { transition-delay: 0.24s; }
+
+  /* The note reveals line by line, then the stroke draws under "something deeper" */
+  .note-inner .nline { opacity: 0; transform: translateY(16px); transition: opacity 0.85s ease, transform 0.85s ease; }
+  .note-inner.in .nline-1 { opacity: 1; transform: none; transition-delay: 0.1s; }
+  .note-inner.in .nline-2 { opacity: 1; transform: none; transition-delay: 0.46s; }
+  /* Hand-drawn ink underline draws on naturally */
+  .uline path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .note-inner.in .uline path {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1.05s cubic-bezier(0.62, 0.04, 0.32, 1);
+    transition-delay: 1.15s;
+  }
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 860px) {
+  .feature-cards { grid-template-columns: 1fr; gap: 26px; max-width: 460px; }
+  .benefits { grid-template-columns: 1fr; gap: 40px; max-width: 420px; }
+  .breather { min-height: 300px; }
+  .note-headline { font-size: clamp(26px, 7vw, 40px); }
+  .stress { white-space: normal; }
+}
+
+.hero-eyebrow {
+  font-family: var(--sans);
+  font-size: 13px;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.86);
+  margin-bottom: 20px;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.4);
+}
+.hero-sub { margin-bottom: 30px; }
+.btn--lg { font-size: 15px; padding: 0.85em 2.4em; letter-spacing: 0.08em; }
+
+.hero-trust {
+  list-style: none;
+  margin: 36px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 26px;
+}
+.hero-trust li {
+  position: relative;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.5);
+}
+.hero-trust li + li::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+/* ---- Proof row (validation strip) ---- */
+.proof-row {
+  list-style: none;
+  margin: 52px auto 0;
+  padding: 0;
+  max-width: 760px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  text-align: center;
+}
+.proof-row li { position: relative; padding: 0 12px; }
+.proof-row li + li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: var(--line-2);
+}
+.proof-num {
+  display: block;
+  font-family: var(--serif);
+  font-size: 34px;
+  line-height: 1;
+  color: var(--sage-deep);
+  letter-spacing: 0.5px;
+}
+.proof-label {
+  display: block;
+  margin-top: 10px;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---- Warmer accents on existing components ---- */
+.checklist li::before { border-color: var(--sage); }
+.card { transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease; }
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(58, 52, 30, 0.12);
+  border-color: var(--sand);
+}
+.card img, .split img { transition: transform 0.9s ease; will-change: transform; }
+.card:hover img { transform: scale(1.045); }
+.split:hover img { transform: scale(1.02); }
+
+/* ---- Meaningful motion ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-video { animation: heroDrift 30s ease-in-out infinite alternate; }
+  @keyframes heroDrift {
+    from { transform: scale(1.06) translate3d(0, 0, 0); }
+    to   { transform: scale(1.14) translate3d(-1.5%, -1.5%, 0); }
+  }
+  /* Staggered reveals within groups */
+  .hero .reveal:nth-child(2) { transition-delay: 0.08s; }
+  .hero .reveal:nth-child(3) { transition-delay: 0.16s; }
+  .hero .reveal:nth-child(4) { transition-delay: 0.24s; }
+  .hero .reveal:nth-child(5) { transition-delay: 0.34s; }
+  .cards .card.reveal:nth-child(2) { transition-delay: 0.12s; }
+  /* How It Works: cascade the three steps clearly one at a time */
+  .steps .step.reveal { transition-duration: 0.7s; }
+  .steps .step.reveal:nth-child(1) { transition-delay: 0s; }
+  .steps .step.reveal:nth-child(2) { transition-delay: 0.35s; }
+  .steps .step.reveal:nth-child(3) { transition-delay: 0.7s; }
+  .reveal { transition-duration: 0.85s; }
+}
+
+/* Reduced motion / small screens: drop the video, keep the poster */
+@media (prefers-reduced-motion: reduce) {
+  .hero-video { display: none; }
+}
+@media (max-width: 600px) {
+  .hero-video { display: none; }              /* save mobile data — poster bg shows */
+  .hero--home { min-height: 520px; }
+  .hero-trust { gap: 8px 18px; }
+  .proof-row { grid-template-columns: 1fr; gap: 26px; }
+  .proof-row li + li::before { display: none; }
+}
+
+/* ============================================================
+   Bespoke identity — Fraunces + Hanken Grotesk, garden palette,
+   pill buttons, sprig motif. Shifts the site off the template feel.
+   ============================================================ */
+:root {
+  --serif: "Fraunces", Georgia, serif;
+  --sans: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --sans-alt: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+
+  --ivory: #faf5ec;      /* warm base */
+  --ink: #1f2a24;        /* deep evergreen-black for headings/text ink */
+  --forest: #223029;     /* dark sections */
+  --gold: #c1892f;       /* deeper honey ochre (retires the neon gold) */
+  --gold-dark: #a5721f;
+  --espresso: #223029;   /* remap all dark sections to evergreen */
+}
+
+body {
+  font-family: var(--sans);
+  background:
+    radial-gradient(1100px 620px at 82% -8%, rgba(124, 138, 99, 0.05), transparent 60%),
+    var(--ivory);
+}
+
+/* Fraunces: tighter tracking, a touch more weight, optical sizing on */
+h1, h2, h3 { letter-spacing: -0.015em; font-weight: 500; font-optical-sizing: auto; }
+.hero--home h1 { font-weight: 500; letter-spacing: -0.022em; }
+.note-headline { letter-spacing: -0.02em; }
+
+/* Wordmark reads as mixed-case Fraunces, not corporate all-caps */
+.logo { text-transform: none; letter-spacing: 0.004em; font-weight: 500; }
+
+/* Warm pill buttons, sentence case */
+.btn {
+  border-radius: 999px;
+  text-transform: none;
+  letter-spacing: 0.005em;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.4;
+  padding: 0.78em 1.9em;
+}
+.btn--lg { padding: 0.96em 2.35em; font-size: 16px; }
+.main-nav .btn { font-size: 13px; padding: 0.62em 1.45em; }
+
+/* Recurring hand-drawn sprig beneath section kickers (the motif) */
+.section-head .kicker::after {
+  width: 44px;
+  height: 16px;
+  margin: 12px auto 0;
+  background: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 18'%3E%3Cg fill='none' stroke='%237c8a63' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M6 12h32'/%3E%3Cpath d='M22 12c0-3.2 2.6-5.5 6-5.5-.1 3.2-2.7 5.5-6 5.5z'/%3E%3Cpath d='M22 12c0-3.2-2.6-5.5-6-5.5 .1 3.2 2.7 5.5 6 5.5z'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* Dark sections read as deep evergreen, not brown */
+.testimonial-dark { background: var(--forest); }
+
+/* One distinct soft sage-mint section (Gardenwood's answer to Charlie's teal) */
+.benefits-section { background: #e9efe4; }
+
+/* ---- Cross-page cohesion: consistent heroes + tidy line breaks ---- */
+h1, h2, h3 { text-wrap: balance; }
+.hero--sub { min-height: 360px; }
+.hero--sub::before {
+  background: linear-gradient(180deg, rgba(34, 22, 8, 0.46) 0%, rgba(34, 22, 8, 0.28) 48%, rgba(34, 22, 8, 0.54) 100%);
+}
+.hero--sub h1 { font-size: 46px; letter-spacing: -0.02em; margin-bottom: 14px; }
+.hero--sub p {
+  text-transform: none;        /* sentence-case subtitle, matches the pill/wordmark tone */
+  letter-spacing: 0.01em;
+  font-size: 18px;
+  font-weight: 400;
+  font-family: var(--sans);
+}
+
+/* ============================================================
+   Coherent palette — ONE theme. Cream base + Evergreen brand +
+   a single Terracotta accent. Retires the oat/sage-mint patchwork
+   so the site reads as one intentional system.
+   ============================================================ */
+:root {
+  --cream: #f4eee1;
+  --oat: #f4eee1;
+  --ivory: #f4eee1;
+  --gold: #bd6a45;        /* the single warm accent (terracotta) */
+  --gold-dark: #a3512c;
+  --terracotta: #bd6a45;
+}
+
+/* One cream for the whole light canvas — rhythm comes from dark
+   sections, video bands, cards and imagery, never from tint-swaps */
+body { background: var(--cream); }
+.section--oat,
+.section--alt,
+.note-section,
+.benefits-section { background: var(--cream); }
+
+/* Botanical icons + numerals stay in the evergreen family;
+   terracotta is reserved for action + emphasis only */
+.benefit-ico { background: #ece1cd; color: var(--ink); box-shadow: inset 0 0 0 1px #e3d5bb; }
+.benefit:hover .benefit-ico { background: var(--ink); color: #fff; box-shadow: none; }
+.step-badge { background: #ece1cd; color: var(--ink); box-shadow: inset 0 0 0 1px #e3d5bb; }
+.section-head h2 em { color: var(--terracotta); }
+.note-sign { color: var(--ink); }
+
+/* Dark testimonial: move accents off gold onto the coherent scheme */
+.testimonial-dark .quote::before { color: rgba(189, 106, 69, 0.8); }
+.testimonial-dark .proof-num { color: #e0a982; }
+
+/* ---- Info panel: soft warm card, not a hard-bordered box ---- */
+.info-box {
+  background: #fff;
+  border: 0;
+  border-radius: 16px;
+  box-shadow: 0 14px 42px rgba(45, 40, 22, 0.09);
+  padding: 36px 42px 40px;
+}
+.info-box h3 { color: var(--ink); margin-bottom: 22px; }
+.info-box h3::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 3px;
+  margin-top: 14px;
+  background: var(--terracotta);
+  border-radius: 3px;
+}
+.info-box .checklist li { margin-bottom: 14px; }
+
+/* ---- Warm the whole canvas: deeper cream + warm header/footer (no white bar) ---- */
+:root {
+  --cream: #f0e6d1;   /* clearly warm parchment, not near-white */
+  --oat: #f0e6d1;
+  --ivory: #f0e6d1;
+}
+.site-header { background: var(--cream); border-bottom: 1px solid rgba(90, 70, 35, 0.12); }
+.site-header.compressed { box-shadow: 0 6px 22px rgba(60, 45, 20, 0.07); }
+.site-footer { background: #e9ddc2; border-top: 1px solid rgba(90, 70, 35, 0.12); }
